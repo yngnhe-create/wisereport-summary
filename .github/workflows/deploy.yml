@@ -31,14 +31,9 @@ jobs:
           cd wisereport
           npm ci
 
-      - name: Generate summary
+      - name: Copy HTML to root
         run: |
-          cd wisereport
-          node summary_v3.js
-
-      - name: Copy to root
-        run: |
-          cp wisereport/wisereport_summary_*.md ./ || true
+          cp wisereport/wisereport_summary_*.html ./index.html || echo "No HTML file found"
 
       - name: Setup Pages
         uses: actions/configure-pages@v4
@@ -46,7 +41,7 @@ jobs:
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: './'
+          path: './index.html'
 
       - name: Deploy to GitHub Pages
         id: deployment
