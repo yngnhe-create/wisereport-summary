@@ -1,0 +1,12 @@
+name = "wisereport-summary"
+compatibility_date = "2024-01-01"
+pages_build_output_dir = "dist"
+
+[env.production]
+NODE_VERSION = "20"
+
+[[redirects]]
+  from = "/*"
+  to = "/wisereport_summary_20260301.html"
+  status = 200
+  force = false

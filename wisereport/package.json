@@ -1,5 +1,24 @@
 {
+  "name": "wisereport-summary",
+  "version": "1.0.0",
+  "description": "Wisereport 투자의견 요약",
+  "main": "summary_v3.js",
+  "scripts": {
+    "start": "node summary_v3.js",
+    "deploy:cloudflare": "bash deploy_cloudflare.sh",
+    "deploy:netlify": "npx netlify-cli deploy --prod --dir=. --site=wisereport-summary",
+    "deploy:vercel": "npx vercel --prod",
+    "build": "node summary_v3.js"
+  },
   "dependencies": {
     "playwright": "^1.58.2"
-  }
+  },
+  "devDependencies": {
+    "wrangler": "^4.0.0",
+    "netlify-cli": "^19.0.0",
+    "vercel": "^39.0.0"
+  },
+  "keywords": ["wisereport", "투자의견", "증권"],
+  "author": "geon",
+  "license": "MIT"
 }
